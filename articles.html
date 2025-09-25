@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Articles - Cnowlledge</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header, footer {
+      background-color: rgb(205, 1, 205);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 100px;
+    }
+    .logo img {
+      height: 50px;
+    }
+    header nav a {
+      margin: 0 30px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    header nav a:hover {
+      text-decoration: underline;
+    }
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: white;
+      font-weight: bold;
+      padding: 7px;
+      margin-top: auto;
+    }
+    main {
+      flex: 1;
+      padding: 30px 15%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .article-card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+    .article-card:hover {
+      transform: translateY(-4px);
+    }
+    .article-card h2 {
+      color: rgb(205, 1, 205);
+      margin-top: 0;
+    }
+    .article-card p {
+      color: #333;
+      line-height: 1.5;
+    }
+    .read-more {
+      margin-top: 10px;
+      display: inline-block;
+      color: rgb(205, 1, 205);
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .read-more:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="21.png" alt="logo">
+    </div>
+    <nav>
+      <a href="index.html">Quiz</a>
+      <a href="https://www.cricbuzz.com/" target="_blank">Live match scores</a>
+      <a href="https://www.icc-cricket.com/rankings" target="_blank">Rankings</a>
+      <a href="articles.html">Articles</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="article-card">
+      <h2>Ashwin breaks new ground as first Indian player to join Big Bash League</h2>
+      <p>Ravichandran Ashwin has signed with Sydney Thunder, becoming the first Indian male cricketer to join Australia’s Big Bash League (BBL).</p>
+      <a href="article1.html" class="read-more">Read more →</a>
+    </div>
+
+    <div class="article-card">
+      <h2>Pant to miss India's home series against West Indies</h2>
+      <p>India’s wicketkeeper-batsman Rishabh Pant will miss the forthcoming home Test series against the West Indies because of injury.</p>
+      <a href="article2.html" class="read-more">Read more →</a>
+    </div>
+
+    <div class="article-card">
+      <h2>Nottinghamshire’s unfancied men lead them to County Championship title</h2>
+      <p>Nottinghamshire clinched the 2025 County Championship title for the first time since 2010, completing a memorable season for a team that began the campaign outside the favorites.</p>
+      <a href="article3.html" class="read-more">Read more →</a>
+    </div>
+  </main>
+
+  <footer>&copy; 2025 Crispher - www.crispher.com</footer>
+
+</body>
+</html>

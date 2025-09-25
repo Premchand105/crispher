@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Crispher</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <style>
+        body{
+            margin: 0;
+            height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            width: 100vw;
+            overflow: hidden;
+        }
+        header,footer{
+            background-color: rgb(205, 1, 205);
+        }
+        .main-container, .start, .results{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .logo img{
+            height: 50px;
+        }
+        header{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 100px;
+        }
+
+        header nav a{
+            margin:0 30px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        header nav a:hover{
+            text-decoration: underline;
+        }
+        footer{
+            text-align: center;
+            font-size: 14px;
+            color: white;
+            font-weight: bold;
+            padding: 7px;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+
+        }
+        .main-container {
+            background-color: white;
+            width: 60%;
+            height: 300px;  
+            position: absolute; 
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0,0.1);
+            
+        }
+
+        .results{
+            z-index: -10;
+        }
+        .start{
+            z-index: 10;
+        }
+        .q-container,.start,.results{
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .btn{
+            border: none;
+            font-weight: bold;
+            color: white;
+            font-size: 18px;
+            background-color: rgb(205, 1, 205);
+            padding: 5px 10px;
+            border-radius: 7px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        button:hover{
+            cursor: pointer;
+        }
+        .btn:not(#next):hover{
+            transform: scale(1.03) translateY(-2px);
+        }
+        .btn:hover{
+            background-color:  rgb(161, 2, 161);
+        }
+        .start img{
+            margin-bottom: 15px;
+        }
+        .quiz{
+            display: none;
+        }
+        .results{
+            display: none;
+        }
+
+        .q-container{
+            flex-direction: column;
+        }
+
+        #question{
+            background-color: rgba(168, 168, 168, 0.071);
+            width: 80%;
+            padding: 10px;
+            border: 2px solid rgb(197, 197, 197);
+            border-radius: 7px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .options{
+            width: 100%;
+            text-align: center;
+        }
+        .options button{
+            width: 40%;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            background-color: rgba(168, 168, 168, 0.071);
+            border: 2px solid rgb(197, 197, 197);
+            font-size: 16px;
+        }
+        .options button:hover{
+            border-color: rgba(205, 1, 205, 0.735);
+            background-color: rgba(205, 1, 205,0.15);
+        }
+        .options button.correct{
+            border-color: rgba(0, 255, 0, 0.735);
+            background-color: rgba(0, 255, 0, 0.15);
+        }
+        .options button.incorrect{
+            border-color: rgba(255, 0, 0, 0.735);
+            background-color: rgba(255, 0, 0, 0.15); 
+        }
+        #next{
+            font-weight: 500;
+            padding: 5px 10px;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        #score{
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="logo">
+            <img src="21.png" alt="logo">
+        </div>
+        <nav>
+            <a href="#">Quiz</a>
+            <a href="https://www.cricbuzz.com/" target="_blank">Live match scores</a>
+            <a href="https://www.icc-cricket.com/rankings" target="_blank">Rankings</a>
+            <a href="articles.html">Artcles</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="main-container">
+            <div class="start">
+                <img src="11.png" alt="logo">
+                <button class="btn" id="start-btn">Start quiz</button>
+            </div>
+            <div class="q-container">
+                <div id="question">
+                    question
+                </div>
+                <div class="options">
+                    <button id="A" onclick="validate(1)">india</button>
+                    <button id="B" onclick="validate(2)">australia</button>
+                    <button id="C" onclick="validate(3)">england</button>
+                    <button id="D" onclick="validate(4)">ireland</button>
+                </div>
+
+                <button class="btn" id="next" onclick="generate()">Next</button>
+            </div>
+            <div class="results">
+                <div id="score"></div>
+                <button class="btn" id="restart">Restart</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>&copy; 2025 Crispher - www.crispher.com</footer>
+
+    <script>
+
+        const questions = [
+                {
+                    qstn: "Who is the leading run scorer in international cricket?",
+                    a: "Virat Kohli",
+                    b: "Sachin Tendulkar",
+                    c: "Brian Lara",
+                    d: "M S Dhoni",
+                    crt: "b"
+                },
+                {
+                    qstn: "Who is the leading run scorer in IPL?",
+                    a: "Virat Kohli",
+                    b: "Sachin Tendulkar",
+                    c: "A B De Villiers",
+                    d: "M S Dhoni",
+                    crt: "a"
+                },
+                {
+                    qstn: "Who won the 2023 ODI World Cup?",
+                    a: "India",
+                    b: "New Zealand",
+                    c: "England",
+                    d: "Australia",
+                    crt: "d"
+                },
+                {
+                    qstn: "Who is the current number 1 Test all-rounder?",
+                    a: "Ravindra Jadeja",
+                    b: "Ben Stokes",
+                    c: "Pat Cummins",
+                    d: "Shakib Al Hasan",
+                    crt: "a"
+                },
+                {
+                    qstn: "Who has the most wickets in international cricket?",
+                    a: "Muttiah Muralitharan",
+                    b: "Shane Warne",
+                    c: "Anil Kumble",
+                    d: "James Anderson",
+                    crt: "a"
+                },
+                {
+                    qstn: "Which team has won the most ICC Cricket World Cups?",
+                    a: "India",
+                    b: "Australia",
+                    c: "West Indies",
+                    d: "England",
+                    crt: "b"
+                },
+                {
+                    qstn: "Who was the captain of India during the 2011 World Cup win?",
+                    a: "Rahul Dravid",
+                    b: "M S Dhoni",
+                    c: "Virat Kohli",
+                    d: "Sourav Ganguly",
+                    crt: "b"
+                },
+                {
+                    qstn: "Which player is known as 'Universe Boss'?",
+                    a: "Chris Gayle",
+                    b: "Kieron Pollard",
+                    c: "Andre Russell",
+                    d: "Dwayne Bravo",
+                    crt: "a"
+                },
+                {
+                    qstn: "Who was the first batsman to score a double century in ODIs?",
+                    a: "Virender Sehwag",
+                    b: "Rohit Sharma",
+                    c: "Sachin Tendulkar",
+                    d: "Martin Guptill",
+                    crt: "c"
+                },
+                {
+                    qstn: "Which bowler has the most hat-tricks in international cricket?",
+                    a: "Lasith Malinga",
+                    b: "Wasim Akram",
+                    c: "Brett Lee",
+                    d: "Trent Boult",
+                    crt: "a"
+                },
+                {
+                    qstn: "Which Indian player is called 'The Wall'?",
+                    a: "Virat Kohli",
+                    b: "Rahul Dravid",
+                    c: "VVS Laxman",
+                    d: "Sourav Ganguly",
+                    crt: "b"
+                },
+                {
+                    qstn: "Who holds the record for the highest individual score in ODIs?",
+                    a: "Chris Gayle",
+                    b: "Martin Guptill",
+                    c: "Rohit Sharma",
+                    d: "Virender Sehwag",
+                    crt: "c"
+                },
+                {
+                    qstn: "Which cricketer is known as 'Captain Cool'?",
+                    a: "Ricky Ponting",
+                    b: "M S Dhoni",
+                    c: "Kane Williamson",
+                    d: "Steve Waugh",
+                    crt: "b"
+                },
+                {
+                    qstn: "Which team won the first ICC T20 World Cup in 2007?",
+                    a: "Australia",
+                    b: "India",
+                    c: "Pakistan",
+                    d: "Sri Lanka",
+                    crt: "b"
+                },
+                {
+                    qstn: "Who has the most sixes in international cricket?",
+                    a: "AB de Villiers",
+                    b: "Chris Gayle",
+                    c: "Rohit Sharma",
+                    d: "MS Dhoni",
+                    crt: "b"
+                },
+                {
+                    qstn: "Which bowler delivered the fastest ball in cricket history (161.3 km/h)?",
+                    a: "Brett Lee",
+                    b: "Shoaib Akhtar",
+                    c: "Shaun Tait",
+                    d: "Mitchell Starc",
+                    crt: "b"
+                },
+                {
+                    qstn: "Who was the first Indian to score a century in T20 internationals?",
+                    a: "Suresh Raina",
+                    b: "Rohit Sharma",
+                    c: "Virat Kohli",
+                    d: "KL Rahul",
+                    crt: "a"
+                },
+                {
+                    qstn: "Which Indian bowler took the first hat-trick in World Cup history?",
+                    a: "Javagal Srinath",
+                    b: "Kapil Dev",
+                    c: "Chetan Sharma",
+                    d: "Zaheer Khan",
+                    crt: "c"
+                },
+                {
+                    qstn: "Which player has scored the most centuries in Test cricket?",
+                    a: "Ricky Ponting",
+                    b: "Virat Kohli",
+                    c: "Sachin Tendulkar",
+                    d: "Jacques Kallis",
+                    crt: "c"
+                },
+                {
+                    qstn: "Who won the ICC World Test Championship Final in 2021?",
+                    a: "India",
+                    b: "Australia",
+                    c: "New Zealand",
+                    d: "England",
+                    crt: "c"
+                },
+                {
+                    qstn: "Who scored the fastest century in ODI cricket?",
+                    a: "Corey Anderson",
+                    b: "AB de Villiers",
+                    c: "Chris Gayle",
+                    d: "Shahid Afridi",
+                    crt: "b"
+                },
+                {
+                    qstn: "Who is the first Indian woman cricketer to score a double century in Tests?",
+                    a: "Mithali Raj",
+                    b: "Harmanpreet Kaur",
+                    c: "Smriti Mandhana",
+                    d: "Kiran Baluch",
+                    crt: "a"
+                },
+                {
+                    qstn: "Which cricketer has played the most Test matches?",
+                    a: "Sachin Tendulkar",
+                    b: "James Anderson",
+                    c: "Steve Waugh",
+                    d: "Ricky Ponting",
+                    crt: "a"
+                },
+                {
+                    qstn: "Who won the first IPL season in 2008?",
+                    a: "Chennai Super Kings",
+                    b: "Rajasthan Royals",
+                    c: "Mumbai Indians",
+                    d: "Kolkata Knight Riders",
+                    crt: "b"
+                },
+                {
+                    qstn: "Which player hit six sixes in an over in T20 World Cup 2007?",
+                    a: "Chris Gayle",
+                    b: "MS Dhoni",
+                    c: "Yuvraj Singh",
+                    d: "Adam Gilchrist",
+                    crt: "c"
+                },
+                {
+                    qstn: "Who is the current captain of the Indian Test team (2025)?",
+                    a: "Virat Kohli",
+                    b: "Rohit Sharma",
+                    c: "KL Rahul",
+                    d: "Hardik Pandya",
+                    crt: "b"
+                },
+                {
+                    qstn: "Which Indian cricketer is nicknamed 'Hitman'?",
+                    a: "Rohit Sharma",
+                    b: "Virat Kohli",
+                    c: "Yuvraj Singh",
+                    d: "Shikhar Dhawan",
+                    crt: "a"
+                },
+                {
+                    qstn: "Which bowler has taken the most wickets in IPL history?",
+                    a: "Lasith Malinga",
+                    b: "Dwayne Bravo",
+                    c: "Yuzvendra Chahal",
+                    d: "Amit Mishra",
+                    crt: "c"
+                },
+                {
+                    qstn: "Who won the ICC T20 World Cup in 2022?",
+                    a: "India",
+                    b: "Pakistan",
+                    c: "Australia",
+                    d: "England",
+                    crt: "d"
+                },
+                {
+                    qstn: "Which cricketer is known as 'Mr. 360'?",
+                    a: "AB de Villiers",
+                    b: "Glenn Maxwell",
+                    c: "Jos Buttler",
+                    d: "Rishabh Pant",
+                    crt: "a"
+                }
+            ];
+        const q = document.getElementById("question");
+const a = document.getElementById("A");
+const b = document.getElementById("B");
+const c = document.getElementById("C");
+const d = document.getElementById("D");
+
+let pool = [];       // pool of questions for this run
+let qst;             // current question
+let asked = 0;       // how many shown
+let score = 0;       // correct answers
+
+function startQuiz() {
+    pool = [...questions]; // copy all
+    asked = 0;
+    score = 0;
+    document.querySelector(".results").style.display = "none";
+    document.querySelector(".q-container").style.display = "flex";
+    generate();
+}
+
+function generate() {
+    [a, b, c, d].forEach(btn => btn.classList.remove("correct", "incorrect"));
+
+    if (asked >= 6) {
+        showResults();
+        return;
+    }
+
+    let randomIndex = Math.floor(Math.random() * pool.length);
+    qst = pool[randomIndex];
+
+    q.textContent = qst.qstn;
+    a.textContent = qst.a;
+    b.textContent = qst.b;
+    c.textContent = qst.c;
+    d.textContent = qst.d;
+
+    pool.splice(randomIndex, 1); 
+    asked++;
+}
+
+function validate(o) {
+    let ci = qst.crt.charCodeAt(0) - 'a'.charCodeAt(0) + 1;
+
+    if (ci === o) {
+        score++;
+    }
+
+    if (ci == 1) a.classList.add("correct");
+    if (ci == 2) b.classList.add("correct");
+    if (ci == 3) c.classList.add("correct");
+    if (ci == 4) d.classList.add("correct");
+
+    if (ci != o) {
+        if (o == 1) a.classList.add("incorrect");
+        if (o == 2) b.classList.add("incorrect");
+        if (o == 3) c.classList.add("incorrect");
+        if (o == 4) d.classList.add("incorrect");
+    }
+}
+
+function startQuiz() {
+    pool = [...questions]; 
+    asked = 0;
+    score = 0;
+
+    document.querySelector(".start").style.display = "none";
+    document.querySelector(".results").style.display = "none";
+    document.querySelector(".q-container").style.display = "flex";
+
+    generate();
+}
+
+function showResults() {
+    document.querySelector(".q-container").style.display = "none";
+    document.querySelector(".results").style.display = "flex";
+    document.getElementById("score").textContent = `You scored ${score}/6`;
+}
+
+window.onload = () => {
+    // show start screen only
+    document.querySelector(".start").style.display = "flex";
+    document.querySelector(".q-container").style.display = "none";
+    document.querySelector(".results").style.display = "none";
+
+    document.getElementById("start-btn").onclick = startQuiz;
+    document.getElementById("restart").onclick = () => {
+        document.querySelector(".results").style.display = "none";
+        document.querySelector(".start").style.display = "flex";
+    };
+};
+
+    </script>
+</body>
+</html>
